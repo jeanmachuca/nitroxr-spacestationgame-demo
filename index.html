@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NitroXR Estación Espacial Demo del Juego</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101820;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background: #1a2233;
+            padding: 1rem;
+            text-align: center;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            background: #232b3a;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            transition: opacity 0.8s ease-out;
+            z-index: 2;
+        }
+        .sketchfab-embed-wrapper {
+            opacity: 0;
+            transition: opacity 1s ease-in;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sketchfab-embed-wrapper.active {
+            opacity: 1;
+        }
+        .sketchfab-embed-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            min-width: 100%;
+            min-height: 100%;
+        }
+        .container.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        button {
+            background: #ffb400;
+            color: #101820;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #ffcb3a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>NitroXR Estación Espacial Demo del Juego</h1>
+    </header>
+    <main>
+        <div class="container">
+            <h2>¡Bienvenido, Comandante!</h2>
+            <p>Prepárate para lanzar tu aventura en la estación espacial.<br>
+            Haz clic abajo para comenzar la demo.</p>
+            <button onclick="startDemo()">Comenzar Demo</button>
+        </div>
+
+        <div class="sketchfab-embed-wrapper">
+            <iframe title="Space Station" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/959c2859c7484049b01c397cc8ae4d21/embed?autospin=1&autostart=1&preload=1&ui_hint=0&ui_theme=dark&dnt=1">
+            </iframe>
+        </div>
+    </main>
+
+    <script>
+        function startDemo() {
+            console.log('startDemo function called!');
+            
+            // Get the elements
+            const container = document.querySelector('.container');
+            const embedWrapper = document.querySelector('.sketchfab-embed-wrapper');
+            const button = document.querySelector('button');
+            
+            console.log('Container:', container);
+            console.log('Embed wrapper:', embedWrapper);
+            console.log('Button:', button);
+            
+            // Change button text and disable it
+            button.textContent = 'Iniciando Demo...';
+            button.disabled = true;
+            button.style.background = '#666';
+            
+            // Fade out the welcome dialog
+            container.classList.add('fade-out');
+            console.log('Added fade-out class to container');
+            
+            // After welcome dialog fades out, show the 3D embed
+            setTimeout(() => {
+                embedWrapper.classList.add('active');
+                console.log('Added active class to embed wrapper');
+                
+                // Optional: Scroll to center of page
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }, 800); // Wait for fade-out transition to complete
+        }
+    </script>
+</body>
+</html>
